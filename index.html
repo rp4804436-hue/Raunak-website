@@ -1,0 +1,811 @@
+<!-- ... existing code ... -->
+    <!-- Google Fonts: Space Grotesk (Display), Inter (Body), IBM Plex Mono (Technical/GST) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F7F6F2',
+                            100: '#ECEAE3',
+                            800: '#2A2A2A',
+                            900: '#1C1C1C',
+                            950: '#111111',
+                        },
+                        accent: {
+                            amber: '#B91C1C',
+                            amberHover: '#991B1B',
+                            blue: '#1E3A5F',
+                            blueHover: '#162C49',
+                        },
+                        whatsapp: {
+                            500: '#15803D',
+                            600: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth pill-shaped transitions for product cards */
+        .product-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(28, 28, 28, 0.12);
+            border-color: #1C1C1C;
+        }
+        .product-card.hidden-card {
+            display: none;
+        }
+        /* Home / Hero section background photo styling */
+        #home {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-brand-900 antialiased pb-16 md:pb-0">
+
+    <!-- Top Subtle Trust & GST Strip -->
+    <div class="bg-brand-950 text-stone-300 text-xs py-2 px-4 border-b border-brand-800 font-mono">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-accent-amber"></i>
+                <span class="js-short-location">Harhua, Varanasi, Uttar Pradesh</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-brand-800 text-stone-100 font-medium px-3 py-0.5 rounded-full">
+                    <i class="fa-solid fa-file-invoice text-accent-amber text-[11px]"></i>
+                    <span>GST Registered • Retail &amp; B2B Billing</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Responsive Sticky Header -->
+    <header class="sticky top-0 z-40 bg-brand-50/95 backdrop-blur-sm border-b border-stone-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Unified Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
+                        R
+                    </div>
+                    <div class="leading-tight">
+                        <span class="js-shop-name block font-display text-brand-900 font-bold text-base sm:text-lg tracking-tight">Raunak Electronics &amp; Hardware</span>
+                        <span class="block text-stone-600 text-[11px] font-mono tracking-wide">Electricals • Hardware • Repairs • GST</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-2 bg-white border border-stone-300 rounded-full p-1 shadow-sm">
+                    <a href="#home" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
+                    <a href="#products" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products</a>
+                    <a href="#reviews" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Reviews</a>
+                    <a href="#contact" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full border border-stone-300 bg-white text-brand-900 hover:bg-brand-900 hover:text-white transition-colors">
+                    <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-50 border-t border-stone-300 px-4 py-3 space-y-1.5">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
+            <a href="#products" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products &amp; Services</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Customer Reviews</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact &amp; Location</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section with Shop Background Image -->
+    <section id="home" class="relative bg-brand-900 text-white overflow-hidden">
+        <!-- Dark neutral overlay so text remains crisp over the shop photo -->
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-950/80 via-brand-950/60 to-brand-950/35 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-stone-100 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 mb-6">
+                    <i class="fa-solid fa-certificate text-accent-amber"></i>
+                    <span>Harhua, Varanasi • GST Registered Store</span>
+                </div>
+                <h1 class="js-shop-name font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-5">
+                    Raunak Electronics &amp; Hardware
+                </h1>
+                <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-9 max-w-xl">
+                    Your local supplier in Harhua, Varanasi for genuine electrical supplies, appliance repairs, hand &amp; power tools, plumbing, paints, and building hardware.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#products" class="inline-flex items-center justify-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Explore Catalogue</span>
+                    </a>
+                    <button type="button" onclick="inquireWhatsApp('General Shop Inquiry')" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp Inquiry</span>
+                    </button>
+                    <button type="button" onclick="openCallModal()" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white hover:text-brand-900 text-white border border-white/50 font-semibold text-sm px-6 py-3.5 rounded-full transition-colors backdrop-blur-sm">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call Now</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Balanced Products & Services Catalogue (4 Electronics + 4 Hardware) -->
+    <section id="products" class="py-16 sm:py-20 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-stone-300">
+                <div class="max-w-xl">
+                    <span class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">What We Stock</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Products &amp; Services Catalogue</h2>
+                </div>
+
+                <!-- Pill-Shaped Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2 bg-white border border-stone-300 rounded-full p-1.5 shadow-sm">
+                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm">
+                        All (8)
+                    </button>
+                    <button type="button" data-filter="electronics" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
+                        Electronics (4)
+                    </button>
+                    <button type="button" data-filter="hardware" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
+                        Hardware (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Unified Balanced Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Electronics 1 -->
+                <div data-category="electronics" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
+                                <i class="fa-solid fa-plug-circle-bolt text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Wires, Cables &amp; Switches</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Flame-retardant house wiring, flexible cables, modular switches, sockets, MCBs, and distribution boxes.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Wires, Cables & Switches')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Hardware 1 -->
+                <div data-category="hardware" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
+                                <i class="fa-solid fa-hammer text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Hand &amp; Power Tools</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Drills, angle grinders, hammers, pliers, screwdrivers, wrenches, measuring tapes, and cutting blades.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Hand & Power Tools')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Electronics 2 -->
+                <div data-category="electronics" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
+                                <i class="fa-solid fa-lightbulb text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">LED Lighting &amp; Fixtures</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Energy-saving LED bulbs, battens, panel lights, floodlights, decorative lamps, and holders.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('LED Lighting & Fixtures')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Hardware 2 -->
+                <div data-category="hardware" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
+                                <i class="fa-solid fa-faucet-drip text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Plumbing &amp; Pipes</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            UPVC/CPVC pipes, elbows, valves, taps, showerheads, sealants, and sanitary fittings for homes.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Plumbing & Pipes')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Electronics 3 -->
+                <div data-category="electronics" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
+                                <i class="fa-solid fa-fan text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Fans &amp; Home Appliances</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Ceiling fans, exhaust fans, pedestal fans, irons, mixers, immersion rods, and geyser essentials.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Fans & Home Appliances')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Hardware 3 -->
+                <div data-category="hardware" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
+                                <i class="fa-solid fa-paint-roller text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Paints &amp; Adhesives</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Interior &amp; exterior paints, primers, brushes, rollers, wall putty, Fevicol, waterproofers, and tapes.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Paints & Adhesives')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+
+                <!-- Electronics 4 -->
+                <div data-category="electronics" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
+                                <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Electronics Repair Services</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Reliable in-shop repairs for fans, mixers, irons, stabilizers, LED lights, and everyday appliances.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Electronics Repair Services')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Book / Ask Rate</span>
+                    </button>
+                </div>
+
+                <!-- Hardware 4 -->
+                <div data-category="hardware" class="product-card bg-white border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
+                                <i class="fa-solid fa-lock text-lg"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Fasteners, Locks &amp; Hinges</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Nuts, bolts, screws, door locks, padlocks, hinges, aldrops, handles, and general building fittings.
+                        </p>
+                    </div>
+                    <button type="button" onclick="inquireWhatsApp('Fasteners, Locks & Hinges')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
+                        <span>Check Availability</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2b. Customer Reviews Section -->
+    <section id="reviews" class="py-16 sm:py-20 bg-white border-t border-stone-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-stone-200">
+                <div>
+                    <span class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Customer Feedback</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">What Our Customers Say</h2>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link inline-flex items-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white font-semibold text-xs px-5 py-2.5 rounded-full transition-colors border border-stone-300 hover:border-brand-900 self-start md:self-auto">
+                    <i class="fa-brands fa-google text-accent-amber"></i>
+                    <span>Write a Review</span>
+                </a>
+            </div>
+
+            <!-- Reviews Grid (Dynamically populated from SHOP_CONFIG.reviews) -->
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Contact, Two Contacts, GSTIN, Map & Bulk Inquiry Form -->
+    <section id="contact" class="py-16 sm:py-20 bg-brand-100 border-t border-stone-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 pb-6 border-b border-stone-300">
+                <span class="inline-block font-mono text-accent-blue bg-blue-50 border border-blue-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Visit or Message</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Contact &amp; Location</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Shop Info, Two Contacts & Editable Map -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white border border-stone-300 rounded-3xl p-6 space-y-5 shadow-sm">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-brand-900 text-sm">Shop Address</h3>
+                                <p class="js-shop-address text-stone-600 text-sm mt-0.5 leading-relaxed">
+                                    Harhua, Varanasi, Uttar Pradesh — Update exact address &amp; map link in SHOP_CONFIG
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hours -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-brand-900 text-sm">Opening Hours</h3>
+                                <p class="js-shop-hours text-stone-600 text-sm mt-0.5">Mon – Sun: 9:00 AM – 8:30 PM</p>
+                            </div>
+                        </div>
+
+                        <!-- Two Contact Numbers (Dynamically populated from SHOP_CONFIG.contacts) -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-sm"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-display font-bold text-brand-900 text-sm mb-2">Contact Numbers</h3>
+                                <div id="contact-numbers-list" class="space-y-2.5">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GSTIN -->
+                        <div class="pt-4 border-t border-stone-200 flex items-center justify-between gap-2 flex-wrap">
+                            <span class="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                                GST Registered
+                            </span>
+                            <span class="text-xs font-mono font-semibold text-stone-700">
+                                GSTIN: <span class="js-gstin">09XXXXX0000X1Z5</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Clean Customizable Map Card -->
+                    <div class="bg-white border border-stone-300 rounded-3xl overflow-hidden shadow-sm">
+                        <div id="map-container" class="h-52 bg-stone-200/70 flex items-center justify-center text-center p-6">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="p-4 bg-brand-900 text-white flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="font-display font-bold text-sm block truncate">Find Us on Google Maps</span>
+                                <span class="text-stone-400 text-xs block truncate">Harhua, Varanasi, Uttar Pradesh</span>
+                            </div>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link shrink-0 inline-flex items-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-xs px-4 py-2 rounded-full transition-colors">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Directions</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Bulk / General Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white border border-stone-300 rounded-3xl p-6 sm:p-8 h-full shadow-sm">
+                        <h3 class="font-display text-2xl font-bold text-brand-900 mb-2">Bulk / General Inquiry</h3>
+                        <p class="text-stone-600 text-sm mb-6">
+                            Need a quotation for house wiring, plumbing materials, hardware items, or a repair check? Send us your list below.
+                        </p>
+
+                        <form id="inquiry-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inq-name" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Your Name</label>
+                                    <input type="text" id="inq-name" required placeholder="e.g., Ramesh Verma"
+                                           class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
+                                </div>
+                                <div>
+                                    <label for="inq-phone" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Phone Number</label>
+                                    <input type="tel" id="inq-phone" required placeholder="e.g., 98765 43210"
+                                           class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inq-type" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Inquiry Type</label>
+                                <select id="inq-type" class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Electronics / Electrical Supplies">Electronics / Electrical Supplies</option>
+                                    <option value="Hardware / Tools / Plumbing">Hardware / Tools / Plumbing</option>
+                                    <option value="Bulk / Contractor Order (GST Bill)">Bulk / Contractor Order (GST Bill)</option>
+                                    <option value="Repair Service">Repair Service</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="inq-message" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Message / Item List</label>
+                                <textarea id="inq-message" rows="5" required placeholder="Write the items, sizes, quantities, or repair issue..."
+                                          class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900 resize-none"></textarea>
+                            </div>
+
+                            <!-- Inline Confirmation Message (hidden by default) -->
+                            <div id="form-confirmation" class="hidden bg-emerald-50 border border-emerald-700 rounded-2xl text-emerald-900 p-4 text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-700 text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="block">Inquiry Sent Successfully!</strong>
+                                    <span>Thank you for contacting us. We will get back to you shortly, or you can tap "Send via WhatsApp" for an instant reply.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Submit Inquiry</span>
+                                </button>
+                                <button type="button" id="send-form-whatsapp" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Send via WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Footer -->
+    <footer class="bg-brand-950 text-stone-400 py-10 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <span class="js-shop-name font-display font-bold text-stone-100 text-sm block">Raunak Electronics &amp; Hardware</span>
+                <span class="font-mono text-stone-400">Harhua, Varanasi, Uttar Pradesh • GSTIN: <span class="js-gstin text-stone-300">09XXXXX0000X1Z5</span></span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#products" class="hover:text-white transition-colors">Products</a>
+                <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <div class="font-mono text-stone-500">
+                &copy; <span id="current-year">2026</span> <span class="js-shop-name">Raunak Electronics &amp; Hardware</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Desktop) -->
+    <button type="button" onclick="inquireWhatsApp('General Shop Inquiry')" aria-label="Chat on WhatsApp"
+            class="hidden md:flex fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white items-center justify-center shadow-lg transition-transform hover:-translate-y-1">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </button>
+
+    <!-- Sticky Bottom Mobile Action Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-brand-950 border-t border-brand-800 grid grid-cols-3 divide-x divide-brand-800">
+        <button type="button" onclick="openCallModal()" class="flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
+            <i class="fa-solid fa-phone text-base mb-0.5 text-accent-amber"></i>
+            <span class="text-[10px] font-mono uppercase tracking-wider">Call</span>
+        </button>
+        <button type="button" onclick="inquireWhatsApp('General Shop Inquiry')" class="flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
+            <i class="fa-brands fa-whatsapp text-lg mb-0.5 text-emerald-500"></i>
+            <span class="text-[10px] font-mono uppercase tracking-wider">WhatsApp</span>
+        </button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
+            <i class="fa-solid fa-location-dot text-base mb-0.5 text-stone-300"></i>
+            <span class="text-[10px] font-mono uppercase tracking-wider">Directions</span>
+        </a>
+    </div>
+
+    <!-- Call Number Chooser Modal (Allows quick choice of either contact number) -->
+    <div id="call-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-950/75 p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-stone-200 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200">
+                <h3 class="font-display text-lg font-bold text-brand-900">Choose a Number</h3>
+                <button type="button" onclick="closeCallModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-brand-50 text-stone-500 hover:text-brand-900 hover:bg-stone-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div id="call-modal-list" class="space-y-3">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // CENTRAL SHOP CONFIGURATION — Edit your real details here
+        // ============================================================
+        const SHOP_CONFIG = {
+            name: "Raunak Electronics & Hardware",
+            shortLocation: "Harhua, Varanasi, Uttar Pradesh",
+            address: "Harhua, Varanasi, Uttar Pradesh — Update exact address & map link in SHOP_CONFIG",
+            hours: "Mon – Sun: 9:00 AM – 8:30 PM",
+            gstin: "09XXXXX0000X1Z5",
+            heroBackgroundImage: "./shop.jpg", // Place shop.jpg in the same folder or paste an image URL
+            mapLink: "https://maps.google.com/?q=Harhua,Varanasi,Uttar+Pradesh",
+            mapEmbedUrl: "", // Paste ONLY the src="..." URL from Google Maps -> Share -> Embed a map
+            contacts: [
+                { name: "Owner 1 Name", phone: "919876543210", display: "+91 98765 43210" },
+                { name: "Owner 2 Name", phone: "919876543211", display: "+91 98765 43211" }
+            ],
+            reviews: [
+                {
+                    name: "Ramesh Verma",
+                    role: "Local Homeowner",
+                    rating: 5,
+                    comment: "Genuine electrical wires, switches, and hardware items at very fair rates. Both owners are helpful and guide you properly."
+                },
+                {
+                    name: "Sunil Patel",
+                    role: "Electrical Contractor",
+                    rating: 5,
+                    comment: "Best place in Harhua for bulk wiring and plumbing orders. Proper GST billing is available and stock is always reliable."
+                },
+                {
+                    name: "Ankit Singh",
+                    role: "Repair Customer",
+                    rating: 5,
+                    comment: "Got my ceiling fan and mixer grinder repaired quickly at a reasonable price. Honest service and good quality spare parts."
+                }
+            ]
+        };
+
+        // Apply Hero Background Image safely
+        function applyHeroBackground(imageUrl) {
+            const heroSection = document.getElementById('home');
+            if (!heroSection || !imageUrl) return;
+            const probe = new Image();
+            probe.onload = () => {
+                heroSection.style.backgroundImage = `url('${imageUrl}')`;
+            };
+            probe.src = imageUrl;
+        }
+        applyHeroBackground(SHOP_CONFIG.heroBackgroundImage);
+
+        // Populate text placeholders from SHOP_CONFIG
+        document.querySelectorAll('.js-shop-name').forEach(el => el.textContent = SHOP_CONFIG.name);
+        document.querySelectorAll('.js-short-location').forEach(el => el.textContent = SHOP_CONFIG.shortLocation);
+        document.querySelectorAll('.js-shop-address').forEach(el => el.textContent = SHOP_CONFIG.address);
+        document.querySelectorAll('.js-shop-hours').forEach(el => el.textContent = SHOP_CONFIG.hours);
+        document.querySelectorAll('.js-gstin').forEach(el => el.textContent = SHOP_CONFIG.gstin);
+        document.querySelectorAll('.js-map-link').forEach(el => el.href = SHOP_CONFIG.mapLink);
+
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Render Google Map Embed or clean placeholder
+        const mapContainer = document.getElementById('map-container');
+        if (mapContainer) {
+            if (SHOP_CONFIG.mapEmbedUrl) {
+                mapContainer.innerHTML = `<iframe src="${SHOP_CONFIG.mapEmbedUrl}" class="w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+                mapContainer.className = 'h-56 bg-stone-200';
+            } else {
+                mapContainer.innerHTML = `
+                    <div class="text-stone-600 max-w-xs">
+                        <i class="fa-solid fa-map-location-dot text-3xl text-accent-amber mb-2"></i>
+                        <p class="font-display font-bold text-brand-900 text-sm mb-1">Google Map Pin Placeholder</p>
+                        <p class="text-xs leading-relaxed">Paste your exact Google Maps embed URL into <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-stone-300">SHOP_CONFIG.mapEmbedUrl</code> to display the live map here.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Render Customer Reviews
+        const reviewsGrid = document.getElementById('reviews-grid');
+        if (reviewsGrid) {
+            reviewsGrid.innerHTML = '';
+            (SHOP_CONFIG.reviews || []).forEach((rev) => {
+                const stars = Array.from({ length: 5 }, (_, i) =>
+                    `<i class="fa-solid fa-star ${i < rev.rating ? 'text-accent-amber' : 'text-stone-300'}"></i>`
+                ).join('');
+                const card = document.createElement('div');
+                card.className = 'bg-brand-50 border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-1 text-xs mb-4">${stars}</div>
+                        <p class="text-brand-900 text-sm leading-relaxed mb-6">"${rev.comment}"</p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-200 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-brand-900 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                            ${rev.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="min-w-0">
+                            <span class="block text-sm font-bold text-brand-900 truncate">${rev.name}</span>
+                            <span class="block font-mono text-[11px] text-stone-500 truncate">${rev.role}</span>
+                        </div>
+                    </div>
+                `;
+                reviewsGrid.appendChild(card);
+            });
+        }
+
+        // Render Two Contact Numbers (Contact section & Call Modal)
+        const contactNumbersList = document.getElementById('contact-numbers-list');
+        const callModalList = document.getElementById('call-modal-list');
+        if (contactNumbersList) contactNumbersList.innerHTML = '';
+        if (callModalList) callModalList.innerHTML = '';
+
+        (SHOP_CONFIG.contacts || []).forEach((contact) => {
+            if (contactNumbersList) {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 bg-brand-50 border border-stone-300 rounded-full px-4 py-2';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500 truncate">${contact.name}</span>
+                        <a href="tel:+${contact.phone}" class="text-sm font-bold text-brand-900 hover:text-accent-amber transition-colors">${contact.display}</a>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <a href="tel:+${contact.phone}" aria-label="Call ${contact.name}" class="w-8 h-8 rounded-full bg-brand-900 hover:bg-accent-amber text-white flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        <a href="https://wa.me/${contact.phone}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${contact.name}" class="w-8 h-8 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white flex items-center justify-center text-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                `;
+                contactNumbersList.appendChild(row);
+            }
+
+            if (callModalList) {
+                const modalBtn = document.createElement('a');
+                modalBtn.href = `tel:+${contact.phone}`;
+                modalBtn.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-full border border-stone-300 hover:border-brand-900 hover:bg-brand-50 transition-colors';
+                modalBtn.innerHTML = `
+                    <div>
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500">${contact.name}</span>
+                        <span class="block text-base font-bold text-brand-900">${contact.display}</span>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                `;
+                callModalList.appendChild(modalBtn);
+            }
+        });
+
+        // WhatsApp Helper
+        function inquireWhatsApp(subject) {
+            const primaryPhone = (SHOP_CONFIG.contacts && SHOP_CONFIG.contacts[0]) ? SHOP_CONFIG.contacts[0].phone : '919876543210';
+            const message = encodeURIComponent(`Hello ${SHOP_CONFIG.name}, I would like to inquire about: ${subject}`);
+            window.open(`https://wa.me/${primaryPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Call Modal Helpers
+        const callModal = document.getElementById('call-modal');
+        function openCallModal() {
+            if (callModal) callModal.classList.remove('hidden');
+        }
+        function closeCallModal() {
+            if (callModal) callModal.classList.add('hidden');
+        }
+        if (callModal) {
+            callModal.addEventListener('click', (e) => {
+                if (e.target === callModal) closeCallModal();
+            });
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (menuIcon) {
+                    menuIcon.classList.toggle('fa-bars');
+                    menuIcon.classList.toggle('fa-xmark');
+                }
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    if (menuIcon) {
+                        menuIcon.classList.add('fa-bars');
+                        menuIcon.classList.remove('fa-xmark');
+                    }
+                });
+            });
+        }
+
+        // Product Catalogue Filter Tabs
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterButtons.forEach(b => {
+                    if (b === btn) {
+                        b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm';
+                    } else {
+                        b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100';
+                    }
+                });
+                productCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('hidden-card');
+                    } else {
+                        card.classList.add('hidden-card');
+                    }
+                });
+            });
+        });
+
+        // Inquiry Form Handling
+        const inquiryForm = document.getElementById('inquiry-form');
+        const formConfirmation = document.getElementById('form-confirmation');
+        const sendFormWhatsappBtn = document.getElementById('send-form-whatsapp');
+
+        if (inquiryForm) {
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (formConfirmation) formConfirmation.classList.remove('hidden');
+                inquiryForm.reset();
+            });
+        }
+
+        if (sendFormWhatsappBtn) {
+            sendFormWhatsappBtn.addEventListener('click', () => {
+                const name = (document.getElementById('inq-name')?.value || '').trim();
+                const phone = (document.getElementById('inq-phone')?.value || '').trim();
+                const type = document.getElementById('inq-type')?.value || 'General Inquiry';
+                const msg = (document.getElementById('inq-message')?.value || '').trim();
+                const details = `Type: ${type}${name ? `\nName: ${name}` : ''}${phone ? `\nPhone: ${phone}` : ''}${msg ? `\nItems/Message: ${msg}` : ''}`;
+                inquireWhatsApp(details);
+            });
+        }
+    </script>
+</body>
+</html>
