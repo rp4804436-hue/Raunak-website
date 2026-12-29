@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raunak Electronics &amp; Hardware | Harahua, Varanasi</title>
 
-    <!-- Google Fonts: Space Grotesk (Display), Inter (Body), IBM Plex Mono (Technical/GST) -->
+    <!-- Google Fonts: Space Grotesk (Display), Inter (Body), IBM Plex Mono (Technical/GST), Noto Sans Devanagari (Hindi) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons (CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,9 +20,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Space Grotesk', 'Noto Sans Devanagari', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'Noto Sans Devanagari', 'monospace'],
                     },
                     colors: {
                         brand: {
@@ -49,7 +49,6 @@
     </script>
 
     <style>
-        /* Smooth pill-shaped transitions for product cards */
         .product-card {
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
@@ -61,7 +60,6 @@
         .product-card.hidden-card {
             display: none;
         }
-        /* Home / Hero section background photo styling */
         #home {
             background-size: cover;
             background-position: center;
@@ -76,12 +74,12 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-location-dot text-accent-amber"></i>
-                <span class="js-short-location">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh</span>
+                <span class="js-short-location" data-i18n="topLocation">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh</span>
             </div>
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 bg-brand-800 text-stone-100 font-medium px-3 py-0.5 rounded-full">
                     <i class="fa-solid fa-file-invoice text-accent-amber text-[11px]"></i>
-                    <span>GST Registered • Retail &amp; B2B Billing</span>
+                    <span data-i18n="topGst">GST Registered • Retail &amp; B2B Billing</span>
                 </span>
             </div>
         </div>
@@ -90,73 +88,86 @@
     <!-- Responsive Sticky Header -->
     <header class="sticky top-0 z-40 bg-brand-50/95 backdrop-blur-sm border-b border-stone-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3">
                 <!-- Unified Brand Logo -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
+                <a href="#home" class="flex items-center gap-3 group min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm shrink-0">
                         R
                     </div>
-                    <div class="leading-tight">
-                        <span class="js-shop-name block font-display text-brand-900 font-bold text-base sm:text-lg tracking-tight">Raunak Electronics &amp; Hardware</span>
-                        <span class="block text-stone-600 text-[11px] font-mono tracking-wide">Electricals • Hardware • Boring • Repairs • GST</span>
+                    <div class="leading-tight min-w-0">
+                        <span class="js-shop-name block font-display text-brand-900 font-bold text-sm sm:text-lg tracking-tight truncate" data-i18n="shopName">Raunak Electronics &amp; Hardware</span>
+                        <span class="block text-stone-600 text-[10px] sm:text-[11px] font-mono tracking-wide truncate" data-i18n="tagline">Electricals • Hardware • Boring • Repairs • GST</span>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-2 bg-white border border-stone-300 rounded-full p-1 shadow-sm">
-                    <a href="#home" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
-                    <a href="#products" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products</a>
-                    <a href="#boring-facility" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Boring &amp; Pumps</a>
-                    <a href="#reviews" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Reviews</a>
-                    <a href="#contact" class="px-4 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact</a>
-                </nav>
+                <!-- Desktop Navigation + Language Toggle -->
+                <div class="hidden md:flex items-center gap-3 shrink-0">
+                    <nav class="flex items-center gap-1 bg-white border border-stone-300 rounded-full p-1 shadow-sm">
+                        <a href="#home" data-i18n="navHome" class="px-3.5 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
+                        <a href="#products" data-i18n="navProducts" class="px-3.5 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products</a>
+                        <a href="#boring-facility" data-i18n="navBoring" class="px-3.5 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Boring &amp; Pumps</a>
+                        <a href="#reviews" data-i18n="navReviews" class="px-3.5 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Reviews</a>
+                        <a href="#contact" data-i18n="navContact" class="px-3.5 py-1.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact</a>
+                    </nav>
 
-                <!-- Mobile Menu Toggle Button -->
-                <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full border border-stone-300 bg-white text-brand-900 hover:bg-brand-900 hover:text-white transition-colors">
-                    <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
-                </button>
+                    <!-- Language Switcher (Desktop) -->
+                    <div class="flex items-center bg-white border border-stone-300 rounded-full p-1 shadow-sm" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="en" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-colors bg-brand-900 text-white">EN</button>
+                        <button type="button" data-lang="hi" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-colors text-brand-900 hover:bg-brand-100">हिंदी</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls: Language Toggle + Menu Button -->
+                <div class="flex md:hidden items-center gap-2 shrink-0">
+                    <div class="flex items-center bg-white border border-stone-300 rounded-full p-0.5 shadow-sm" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors bg-brand-900 text-white">EN</button>
+                        <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors text-brand-900 hover:bg-brand-100">हिंदी</button>
+                    </div>
+                    <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-full border border-stone-300 bg-white text-brand-900 hover:bg-brand-900 hover:text-white transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Mobile Dropdown Navigation -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-50 border-t border-stone-300 px-4 py-3 space-y-1.5">
-            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
-            <a href="#products" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products &amp; Services</a>
-            <a href="#boring-facility" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Boring Facility &amp; Pumps</a>
-            <a href="#reviews" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Customer Reviews</a>
-            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact &amp; Location</a>
+            <a href="#home" data-i18n="navHome" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Home</a>
+            <a href="#products" data-i18n="navProductsFull" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Products &amp; Services</a>
+            <a href="#boring-facility" data-i18n="navBoringFull" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Boring Facility &amp; Pumps</a>
+            <a href="#reviews" data-i18n="navReviewsFull" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Customer Reviews</a>
+            <a href="#contact" data-i18n="navContactFull" class="mobile-nav-link block px-4 py-2.5 rounded-full text-brand-900 hover:bg-brand-900 hover:text-white text-sm font-semibold transition-colors">Contact &amp; Location</a>
         </div>
     </header>
 
     <!-- 1. Hero Section with Shop Background Image -->
     <section id="home" class="relative bg-brand-900 text-white overflow-hidden">
-        <!-- Dark neutral overlay so text remains crisp over the shop photo -->
         <div class="absolute inset-0 bg-gradient-to-r from-brand-950/80 via-brand-950/60 to-brand-950/35 pointer-events-none"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
             <div class="max-w-4xl">
                 <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-stone-100 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 mb-6">
                     <i class="fa-solid fa-certificate text-accent-amber"></i>
-                    <span>Harahua (Near SAS Hospital), Varanasi • GST Registered Store</span>
+                    <span data-i18n="heroBadge">Harahua (Near SAS Hospital), Varanasi • GST Registered Store</span>
                 </div>
-                <h1 class="js-shop-name font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-5 lg:whitespace-nowrap">
+                <h1 class="js-shop-name font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15] mb-5 lg:whitespace-nowrap" data-i18n="shopName">
                     Raunak Electronics &amp; Hardware
                 </h1>
-                <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-9 max-w-xl">
+                <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-9 max-w-xl" data-i18n="heroSubtitle">
                     Your local supplier in Harahua (Near SAS Hospital), Varanasi, 221105. For genuine electrical supplies, boring &amp; submersible pump setups, appliance repairs, hand &amp; power tools, plumbing, paints, and building hardware.
                 </p>
                 <div class="flex flex-wrap gap-3">
                     <a href="#products" class="inline-flex items-center justify-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md">
                         <i class="fa-solid fa-boxes-stacked"></i>
-                        <span>Explore Catalogue</span>
+                        <span data-i18n="btnExplore">Explore Catalogue</span>
                     </a>
                     <button type="button" onclick="openWhatsAppModal('General Shop Inquiry')" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>WhatsApp Inquiry</span>
+                        <span data-i18n="btnWhatsapp">WhatsApp Inquiry</span>
                     </button>
                     <button type="button" onclick="openCallModal()" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white hover:text-brand-900 text-white border border-white/50 font-semibold text-sm px-6 py-3.5 rounded-full transition-colors backdrop-blur-sm">
                         <i class="fa-solid fa-phone"></i>
-                        <span>Call Now</span>
+                        <span data-i18n="btnCall">Call Now</span>
                     </button>
                 </div>
             </div>
@@ -168,22 +179,22 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-stone-300">
                 <div class="max-w-xl">
-                    <span class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">What We Stock</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Products &amp; Services Catalogue</h2>
-                    <p class="text-stone-600 text-xs sm:text-sm mt-2">
+                    <span data-i18n="catBadge" class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">What We Stock</span>
+                    <h2 data-i18n="catTitle" class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Products &amp; Services Catalogue</h2>
+                    <p class="text-stone-600 text-xs sm:text-sm mt-2" data-i18n-html="catSubtitle">
                         Tap <strong>Check Availability</strong> on any item to connect directly on WhatsApp with our <span class="text-accent-blue font-semibold">Electronics</span> or <span class="text-accent-amber font-semibold">Hardware</span> desk.
                     </p>
                 </div>
 
                 <!-- Pill-Shaped Filter Tabs -->
                 <div class="flex flex-wrap items-center gap-2 bg-white border border-stone-300 rounded-full p-1.5 shadow-sm">
-                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm">
+                    <button type="button" data-filter="all" data-i18n="filterAll" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm">
                         All (8)
                     </button>
-                    <button type="button" data-filter="electronics" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
+                    <button type="button" data-filter="electronics" data-i18n="filterElec" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
                         Electronics (4)
                     </button>
-                    <button type="button" data-filter="hardware" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
+                    <button type="button" data-filter="hardware" data-i18n="filterHard" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100">
                         Hardware (4)
                     </button>
                 </div>
@@ -198,16 +209,16 @@
                             <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
                                 <i class="fa-solid fa-plug-circle-bolt text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                            <span data-i18n="tagElec" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Wires, Cables &amp; Switches</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p1Title" class="font-display font-bold text-brand-900 text-lg mb-2">Wires, Cables &amp; Switches</h3>
+                        <p data-i18n="p1Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Flame-retardant house wiring, flexible cables, modular switches, sockets, MCBs, and distribution boxes.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Wires, Cables & Switches')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -218,16 +229,16 @@
                             <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
                                 <i class="fa-solid fa-hammer text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                            <span data-i18n="tagHard" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Hand &amp; Power Tools</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p2Title" class="font-display font-bold text-brand-900 text-lg mb-2">Hand &amp; Power Tools</h3>
+                        <p data-i18n="p2Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Drills, angle grinders, hammers, pliers, screwdrivers, wrenches, measuring tapes, and cutting blades.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Hand & Power Tools')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -238,16 +249,16 @@
                             <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
                                 <i class="fa-solid fa-lightbulb text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                            <span data-i18n="tagElec" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">LED Lighting &amp; Fixtures</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p3Title" class="font-display font-bold text-brand-900 text-lg mb-2">LED Lighting &amp; Fixtures</h3>
+                        <p data-i18n="p3Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Energy-saving LED bulbs, battens, panel lights, floodlights, decorative lamps, and holders.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'LED Lighting & Fixtures')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -258,16 +269,16 @@
                             <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
                                 <i class="fa-solid fa-faucet-drip text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                            <span data-i18n="tagHard" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Plumbing &amp; Pipes</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p4Title" class="font-display font-bold text-brand-900 text-lg mb-2">Plumbing &amp; Pipes</h3>
+                        <p data-i18n="p4Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             UPVC/CPVC pipes, elbows, valves, taps, showerheads, sealants, and sanitary fittings for homes.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Plumbing & Pipes')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -278,16 +289,16 @@
                             <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
                                 <i class="fa-solid fa-fan text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                            <span data-i18n="tagElec" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Fans &amp; Home Appliances</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p5Title" class="font-display font-bold text-brand-900 text-lg mb-2">Fans &amp; Home Appliances</h3>
+                        <p data-i18n="p5Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Ceiling fans, exhaust fans, pedestal fans, irons, mixers, immersion rods, and geyser essentials.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Fans & Home Appliances')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -298,16 +309,16 @@
                             <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
                                 <i class="fa-solid fa-paint-roller text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                            <span data-i18n="tagHard" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Paints &amp; Adhesives</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p6Title" class="font-display font-bold text-brand-900 text-lg mb-2">Paints &amp; Adhesives</h3>
+                        <p data-i18n="p6Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Interior &amp; exterior paints, primers, brushes, rollers, wall putty, Fevicol, waterproofers, and tapes.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Paints & Adhesives')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
 
@@ -318,16 +329,16 @@
                             <div class="w-10 h-10 rounded-full bg-blue-50 text-accent-blue flex items-center justify-center">
                                 <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
+                            <span data-i18n="tagElec" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-accent-blue px-3 py-1 rounded-full">Electronics</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Electronics Repair Services</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p7Title" class="font-display font-bold text-brand-900 text-lg mb-2">Electronics Repair Services</h3>
+                        <p data-i18n="p7Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Reliable in-shop repairs for fans, mixers, irons, stabilizers, LED lights, and everyday appliances.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Electronics Repair Services')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Book / Ask Rate</span>
+                        <span data-i18n="btnBookRate">Book / Ask Rate</span>
                     </button>
                 </div>
 
@@ -338,16 +349,16 @@
                             <div class="w-10 h-10 rounded-full bg-red-50 text-accent-amber flex items-center justify-center">
                                 <i class="fa-solid fa-lock text-lg"></i>
                             </div>
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
+                            <span data-i18n="tagHard" class="font-mono text-[10px] font-semibold uppercase tracking-wider bg-red-50 text-accent-amber px-3 py-1 rounded-full">Hardware</span>
                         </div>
-                        <h3 class="font-display font-bold text-brand-900 text-lg mb-2">Fasteners, Locks &amp; Hinges</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                        <h3 data-i18n="p8Title" class="font-display font-bold text-brand-900 text-lg mb-2">Fasteners, Locks &amp; Hinges</h3>
+                        <p data-i18n="p8Desc" class="text-stone-600 text-sm leading-relaxed mb-6">
                             Nuts, bolts, screws, door locks, padlocks, hinges, aldrops, handles, and general building fittings.
                         </p>
                     </div>
                     <button type="button" onclick="inquireProduct(this, 'Fasteners, Locks & Hinges')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white border border-stone-300 hover:border-brand-900 font-semibold text-xs py-2.5 px-4 rounded-full transition-colors">
                         <i class="fa-brands fa-whatsapp text-sm text-whatsapp-500"></i>
-                        <span>Check Availability</span>
+                        <span data-i18n="btnCheck">Check Availability</span>
                     </button>
                 </div>
             </div>
@@ -362,106 +373,102 @@
                     <div class="max-w-2xl">
                         <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider bg-accent-amber/20 text-red-300 border border-red-500/30 rounded-full px-3.5 py-1 mb-3">
                             <i class="fa-solid fa-water"></i>
-                            <span>Complete Water &amp; Borewell Solutions</span>
+                            <span data-i18n="boringBadge">Complete Water &amp; Borewell Solutions</span>
                         </span>
-                        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">
+                        <h2 data-i18n="boringTitle" class="font-display text-2xl sm:text-4xl font-bold tracking-tight">
                             Boring Facility, Submersible Pumps &amp; Starters
                         </h2>
-                        <p class="text-stone-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+                        <p data-i18n="boringSubtitle" class="text-stone-300 text-sm sm:text-base mt-2.5 leading-relaxed">
                             Complete domestic, residential, and agricultural boring material availability under one roof in Harahua—from heavy-duty submersible motors and control panel starters to borewell pipes, flat cables, and lowering fittings.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-3 shrink-0">
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Boring Facility & Submersible Pipe Setup')" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors shadow-md">
                             <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Ask Boring &amp; Pipe Stock</span>
+                            <span data-i18n="btnAskBoring">Ask Boring &amp; Pipe Stock</span>
                         </button>
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Pump, Starter & Flat Cable')" class="inline-flex items-center justify-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors shadow-md">
                             <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Ask Pump &amp; Starter</span>
+                            <span data-i18n="btnAskPump">Ask Pump &amp; Starter</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- 4 Sub-Cards for Boring Equipment (All routed to Hardware Owner) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Item 1: Submersible Pumps -->
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-faucet"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span data-i18n="tagAvailable" class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
-                            <h3 class="font-display font-bold text-white text-base mb-1.5">Submersible Pumps</h3>
-                            <p class="text-stone-400 text-xs leading-relaxed mb-4">
+                            <h3 data-i18n="b1Title" class="font-display font-bold text-white text-base mb-1.5">Submersible Pumps</h3>
+                            <p data-i18n="b1Desc" class="text-stone-400 text-xs leading-relaxed mb-4">
                                 0.5 HP to 5+ HP single-phase &amp; three-phase oil-filled and water-filled submersible pump sets for domestic &amp; farm borewells.
                             </p>
                         </div>
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Pump Availability')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <span>Check Pump Stock</span>
+                            <span data-i18n="btnCheckPump">Check Pump Stock</span>
                         </button>
                     </div>
 
-                    <!-- Item 2: Starters & Control Panels -->
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-sliders"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span data-i18n="tagAvailable" class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
-                            <h3 class="font-display font-bold text-white text-base mb-1.5">Starters &amp; Control Panels</h3>
-                            <p class="text-stone-400 text-xs leading-relaxed mb-4">
+                            <h3 data-i18n="b2Title" class="font-display font-bold text-white text-base mb-1.5">Starters &amp; Control Panels</h3>
+                            <p data-i18n="b2Desc" class="text-stone-400 text-xs leading-relaxed mb-4">
                                 Digital &amp; analog submersible starter panels with volt/amp meters, overload relay protection, auto-switch, and capacitors.
                             </p>
                         </div>
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Starter & Control Panel')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <span>Check Starter Stock</span>
+                            <span data-i18n="btnCheckStarter">Check Starter Stock</span>
                         </button>
                     </div>
 
-                    <!-- Item 3: Boring Casing & Column Pipes -->
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-arrow-down-up-across-line"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span data-i18n="tagAvailable" class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
-                            <h3 class="font-display font-bold text-white text-base mb-1.5">Boring &amp; Column Pipes</h3>
-                            <p class="text-stone-400 text-xs leading-relaxed mb-4">
+                            <h3 data-i18n="b3Title" class="font-display font-bold text-white text-base mb-1.5">Boring &amp; Column Pipes</h3>
+                            <p data-i18n="b3Desc" class="text-stone-400 text-xs leading-relaxed mb-4">
                                 Heavy-duty PVC casing pipes, slotted filter pipes, UPVC riser/column pipes, couplers, and GI/MS borewell bends.
                             </p>
                         </div>
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Boring Casing & Column Pipes')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <span>Check Pipe Stock</span>
+                            <span data-i18n="btnCheckPipe">Check Pipe Stock</span>
                         </button>
                     </div>
 
-                    <!-- Item 4: Submersible Cables & Lowering Gear -->
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-toolbox"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span data-i18n="tagAvailable" class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
-                            <h3 class="font-display font-bold text-white text-base mb-1.5">Cables &amp; Boring Fittings</h3>
-                            <p class="text-stone-400 text-xs leading-relaxed mb-4">
+                            <h3 data-i18n="b4Title" class="font-display font-bold text-white text-base mb-1.5">Cables &amp; Boring Fittings</h3>
+                            <p data-i18n="b4Desc" class="text-stone-400 text-xs leading-relaxed mb-4">
                                 3-core waterproof flat submersible cables, safety ropes, bore caps, clamps, non-return valves (NRV), and joint kits.
                             </p>
                         </div>
                         <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Boring Cables, Clamps & Fittings')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <span>Check Equipment</span>
+                            <span data-i18n="btnCheckEquip">Check Equipment</span>
                         </button>
                     </div>
                 </div>
@@ -474,16 +481,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-stone-200">
                 <div>
-                    <span class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Customer Feedback</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">What Our Customers Say</h2>
+                    <span data-i18n="revBadge" class="inline-block font-mono text-accent-amber bg-red-50 border border-red-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Customer Feedback</span>
+                    <h2 data-i18n="revTitle" class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">What Our Customers Say</h2>
                 </div>
                 <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link inline-flex items-center gap-2 bg-brand-50 hover:bg-brand-900 text-brand-900 hover:text-white font-semibold text-xs px-5 py-2.5 rounded-full transition-colors border border-stone-300 hover:border-brand-900 self-start md:self-auto">
                     <i class="fa-brands fa-google text-accent-amber"></i>
-                    <span>Write a Review</span>
+                    <span data-i18n="btnWriteReview">Write a Review</span>
                 </a>
             </div>
 
-            <!-- Reviews Grid (Dynamically populated from SHOP_CONFIG.reviews) -->
             <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <!-- Populated by JS -->
             </div>
@@ -494,75 +500,71 @@
     <section id="contact" class="py-16 sm:py-20 bg-brand-100 border-t border-stone-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10 pb-6 border-b border-stone-300">
-                <span class="inline-block font-mono text-accent-blue bg-blue-50 border border-blue-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Visit or Message</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Contact &amp; Location</h2>
+                <span data-i18n="conBadge" class="inline-block font-mono text-accent-blue bg-blue-50 border border-blue-200 rounded-full px-3 py-1 font-semibold text-xs uppercase tracking-wider mb-2">Visit or Message</span>
+                <h2 data-i18n="conTitle" class="font-display text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Contact &amp; Location</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <!-- Left Column: Shop Info, Two Contacts & Editable Map -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="bg-white border border-stone-300 rounded-3xl p-6 space-y-5 shadow-sm">
-                        <!-- Address -->
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-location-dot text-sm"></i>
                             </div>
                             <div>
-                                <h3 class="font-display font-bold text-brand-900 text-sm">Shop Address</h3>
-                                <p class="js-shop-address text-stone-600 text-sm mt-0.5 leading-relaxed">
-                                    Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh — Update exact address &amp; map link in SHOP_CONFIG
+                                <h3 data-i18n="lblAddress" class="font-display font-bold text-brand-900 text-sm">Shop Address</h3>
+                                <p class="js-shop-address text-stone-600 text-sm mt-0.5 leading-relaxed" data-i18n="addressValue">
+                                    Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh 221105
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Hours -->
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-clock text-sm"></i>
                             </div>
                             <div>
-                                <h3 class="font-display font-bold text-brand-900 text-sm">Opening Hours</h3>
-                                <p class="js-shop-hours text-stone-600 text-sm mt-0.5">Mon – Sun: 9:00 AM – 8:30 PM</p>
+                                <h3 data-i18n="lblHours" class="font-display font-bold text-brand-900 text-sm">Opening Hours</h3>
+                                <p class="js-shop-hours text-stone-600 text-sm mt-0.5" data-i18n="hoursValue">Mon – Sun: 7:00 AM – 8:30 PM</p>
                             </div>
                         </div>
 
-                        <!-- Two Contact Numbers (Dynamically populated from SHOP_CONFIG.contacts) -->
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-phone text-sm"></i>
                             </div>
                             <div class="w-full">
-                                <h3 class="font-display font-bold text-brand-900 text-sm mb-2">Contact Numbers</h3>
+                                <h3 data-i18n="lblPhones" class="font-display font-bold text-brand-900 text-sm mb-2">Contact Numbers</h3>
                                 <div id="contact-numbers-list" class="space-y-2.5">
                                     <!-- Populated by JS -->
                                 </div>
                             </div>
                         </div>
 
-                        <!-- GSTIN -->
                         <div class="pt-4 border-t border-stone-200 flex items-center justify-between gap-2 flex-wrap">
-                            <span class="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                            <span data-i18n="lblGstReg" class="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                                 GST Registered
                             </span>
                             <span class="text-xs font-mono font-semibold text-stone-700">
-                                GSTIN: <span class="js-gstin">09XXXXX0000X1Z5</span>
+                                GSTIN: <span class="js-gstin">09BVAPR0103B1ZA</span>
                             </span>
                         </div>
                     </div>
 
-                    <!-- Clean Customizable Map Card -->
+                    <!-- Map Card -->
                     <div class="bg-white border border-stone-300 rounded-3xl overflow-hidden shadow-sm">
                         <div id="map-container" class="h-52 bg-stone-200/70 flex items-center justify-center text-center p-6">
                             <!-- Populated by JS -->
                         </div>
                         <div class="p-4 bg-brand-900 text-white flex items-center justify-between gap-3">
                             <div class="min-w-0">
-                                <span class="font-display font-bold text-sm block truncate">Find Us on Google Maps</span>
-                                <span class="text-stone-400 text-xs block truncate">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh</span>
+                                <span data-i18n="mapTitle" class="font-display font-bold text-sm block truncate">Find Us on Google Maps</span>
+                                <span data-i18n="topLocation" class="text-stone-400 text-xs block truncate">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh</span>
                             </div>
                             <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link shrink-0 inline-flex items-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-xs px-4 py-2 rounded-full transition-colors">
                                 <i class="fa-solid fa-diamond-turn-right"></i>
-                                <span>Directions</span>
+                                <span data-i18n="btnDirections">Directions</span>
                             </a>
                         </div>
                     </div>
@@ -571,60 +573,59 @@
                 <!-- Right Column: Bulk / General Inquiry Form -->
                 <div class="lg:col-span-7">
                     <div class="bg-white border border-stone-300 rounded-3xl p-6 sm:p-8 h-full shadow-sm">
-                        <h3 class="font-display text-2xl font-bold text-brand-900 mb-2">Bulk / General Inquiry</h3>
-                        <p class="text-stone-600 text-sm mb-6">
+                        <h3 data-i18n="formTitle" class="font-display text-2xl font-bold text-brand-900 mb-2">Bulk / General Inquiry</h3>
+                        <p data-i18n="formSubtitle" class="text-stone-600 text-sm mb-6">
                             Need a quotation for house wiring, boring &amp; submersible pump sets, plumbing materials, hardware items, or a repair check? Send us your list below.
                         </p>
 
                         <form id="inquiry-form" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="inq-name" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Your Name</label>
-                                    <input type="text" id="inq-name" required placeholder="e.g., Ramesh Verma"
+                                    <label for="inq-name" data-i18n="lblName" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Your Name</label>
+                                    <input type="text" id="inq-name" required placeholder="e.g., Ramesh Verma" data-i18n-placeholder="phName"
                                            class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
                                 </div>
                                 <div>
-                                    <label for="inq-phone" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Phone Number</label>
-                                    <input type="tel" id="inq-phone" required placeholder="e.g., 98765 43210"
+                                    <label for="inq-phone" data-i18n="lblPhone" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Phone Number</label>
+                                    <input type="tel" id="inq-phone" required placeholder="e.g., 98765 43210" data-i18n-placeholder="phPhone"
                                            class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
                                 </div>
                             </div>
 
                             <div>
-                                <label for="inq-type" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Inquiry Type</label>
+                                <label for="inq-type" data-i18n="lblType" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Inquiry Type</label>
                                 <select id="inq-type" class="w-full px-4 py-2.5 rounded-full border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900">
-                                    <option value="General Inquiry">General Inquiry</option>
-                                    <option value="Electronics / Electrical Supplies">Electronics / Electrical Supplies</option>
-                                    <option value="Hardware / Tools / Plumbing">Hardware / Tools / Plumbing</option>
-                                    <option value="Boring Facility / Submersible Pump & Starter">Boring Facility / Submersible Pump &amp; Starter</option>
-                                    <option value="Bulk / Contractor Order (GST Bill)">Bulk / Contractor Order (GST Bill)</option>
-                                    <option value="Repair Service">Repair Service</option>
+                                    <option value="General Inquiry" data-i18n="optGeneral">General Inquiry</option>
+                                    <option value="Electronics / Electrical Supplies" data-i18n="optElec">Electronics / Electrical Supplies</option>
+                                    <option value="Hardware / Tools / Plumbing" data-i18n="optHard">Hardware / Tools / Plumbing</option>
+                                    <option value="Boring Facility / Submersible Pump & Starter" data-i18n="optBoring">Boring Facility / Submersible Pump &amp; Starter</option>
+                                    <option value="Bulk / Contractor Order (GST Bill)" data-i18n="optBulk">Bulk / Contractor Order (GST Bill)</option>
+                                    <option value="Repair Service" data-i18n="optRepair">Repair Service</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label for="inq-message" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Message / Item List</label>
-                                <textarea id="inq-message" rows="5" required placeholder="Write the items, pump HP, starter type, pipe sizes, quantities, or repair issue..."
+                                <label for="inq-message" data-i18n="lblMessage" class="block font-mono text-xs font-semibold text-brand-900 mb-1.5">Message / Item List</label>
+                                <textarea id="inq-message" rows="5" required placeholder="Write the items, pump HP, starter type, pipe sizes, quantities, or repair issue..." data-i18n-placeholder="phMessage"
                                           class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-brand-50 text-sm focus:bg-white focus:outline-none focus:border-brand-900 resize-none"></textarea>
                             </div>
 
-                            <!-- Inline Confirmation Message (hidden by default) -->
                             <div id="form-confirmation" class="hidden bg-emerald-50 border border-emerald-700 rounded-2xl text-emerald-900 p-4 text-sm flex items-start gap-3">
                                 <i class="fa-solid fa-circle-check text-emerald-700 text-lg mt-0.5"></i>
                                 <div>
-                                    <strong class="block">Inquiry Sent Successfully!</strong>
-                                    <span>Thank you for contacting us. We will get back to you shortly, or you can tap "Send via WhatsApp" for an instant reply.</span>
+                                    <strong data-i18n="formSuccessTitle" class="block">Inquiry Sent Successfully!</strong>
+                                    <span data-i18n="formSuccessDesc">Thank you for contacting us. We will get back to you shortly, or you can tap "Send via WhatsApp" for an instant reply.</span>
                                 </div>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-3 pt-2">
                                 <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors">
                                     <i class="fa-solid fa-paper-plane"></i>
-                                    <span>Submit Inquiry</span>
+                                    <span data-i18n="btnSubmit">Submit Inquiry</span>
                                 </button>
                                 <button type="button" id="send-form-whatsapp" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors">
                                     <i class="fa-brands fa-whatsapp text-base"></i>
-                                    <span>Send via WhatsApp</span>
+                                    <span data-i18n="btnSendWa">Send via WhatsApp</span>
                                 </button>
                             </div>
                         </form>
@@ -638,18 +639,18 @@
     <footer class="bg-brand-950 text-stone-400 py-10 border-t border-brand-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div class="text-center sm:text-left">
-                <span class="js-shop-name font-display font-bold text-stone-100 text-sm block">Raunak Electronics &amp; Hardware</span>
-                <span class="font-mono text-stone-400">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh • GSTIN: <span class="js-gstin text-stone-300">09XXXXX0000X1Z5</span></span>
+                <span class="js-shop-name font-display font-bold text-stone-100 text-sm block" data-i18n="shopName">Raunak Electronics &amp; Hardware</span>
+                <span class="font-mono text-stone-400"><span data-i18n="topLocation">Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh</span> • GSTIN: <span class="js-gstin text-stone-300">09BVAPR0103B1ZA</span></span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="#home" class="hover:text-white transition-colors">Home</a>
-                <a href="#products" class="hover:text-white transition-colors">Products</a>
-                <a href="#boring-facility" class="hover:text-white transition-colors">Boring &amp; Pumps</a>
-                <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
-                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                <a href="#home" data-i18n="navHome" class="hover:text-white transition-colors">Home</a>
+                <a href="#products" data-i18n="navProducts" class="hover:text-white transition-colors">Products</a>
+                <a href="#boring-facility" data-i18n="navBoring" class="hover:text-white transition-colors">Boring &amp; Pumps</a>
+                <a href="#reviews" data-i18n="navReviews" class="hover:text-white transition-colors">Reviews</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">Contact</a>
             </div>
             <div class="font-mono text-stone-500">
-                &copy; <span id="current-year">2026</span> <span class="js-shop-name">Raunak Electronics &amp; Hardware</span>
+                &copy; <span id="current-year">2026</span> <span class="js-shop-name" data-i18n="shopName">Raunak Electronics &amp; Hardware</span>
             </div>
         </div>
     </footer>
@@ -664,15 +665,15 @@
     <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-brand-950 border-t border-brand-800 grid grid-cols-3 divide-x divide-brand-800">
         <button type="button" onclick="openCallModal()" class="flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
             <i class="fa-solid fa-phone text-base mb-0.5 text-accent-amber"></i>
-            <span class="text-[10px] font-mono uppercase tracking-wider">Call</span>
+            <span data-i18n="mobCall" class="text-[10px] font-mono uppercase tracking-wider">Call</span>
         </button>
         <button type="button" onclick="openWhatsAppModal('General Shop Inquiry')" class="flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
             <i class="fa-brands fa-whatsapp text-lg mb-0.5 text-emerald-500"></i>
-            <span class="text-[10px] font-mono uppercase tracking-wider">WhatsApp</span>
+            <span data-i18n="mobWa" class="text-[10px] font-mono uppercase tracking-wider">WhatsApp</span>
         </button>
         <a href="#" target="_blank" rel="noopener noreferrer" class="js-map-link flex flex-col items-center justify-center py-2.5 text-stone-100 hover:bg-brand-800">
             <i class="fa-solid fa-location-dot text-base mb-0.5 text-stone-300"></i>
-            <span class="text-[10px] font-mono uppercase tracking-wider">Directions</span>
+            <span data-i18n="mobDir" class="text-[10px] font-mono uppercase tracking-wider">Directions</span>
         </a>
     </div>
 
@@ -680,30 +681,26 @@
     <div id="call-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-950/75 p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-stone-200 shadow-2xl">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200">
-                <h3 class="font-display text-lg font-bold text-brand-900">Choose a Number to Call</h3>
+                <h3 data-i18n="modalCallTitle" class="font-display text-lg font-bold text-brand-900">Choose a Number to Call</h3>
                 <button type="button" onclick="closeCallModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-brand-50 text-stone-500 hover:text-brand-900 hover:bg-stone-200 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
-            <div id="call-modal-list" class="space-y-3">
-                <!-- Populated by JS -->
-            </div>
+            <div id="call-modal-list" class="space-y-3"></div>
         </div>
     </div>
 
-    <!-- WhatsApp Department Chooser Modal (For General Inquiries) -->
+    <!-- WhatsApp Department Chooser Modal -->
     <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-950/75 p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-stone-200 shadow-2xl">
             <div class="flex items-center justify-between mb-3 pb-3 border-b border-stone-200">
-                <h3 class="font-display text-lg font-bold text-brand-900">Chat on WhatsApp</h3>
+                <h3 data-i18n="modalWaTitle" class="font-display text-lg font-bold text-brand-900">Chat on WhatsApp</h3>
                 <button type="button" onclick="closeWhatsAppModal()" aria-label="Close WhatsApp modal" class="w-8 h-8 rounded-full bg-brand-50 text-stone-500 hover:text-brand-900 hover:bg-stone-200 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
-            <p class="text-stone-600 text-xs mb-4">Select the department you want to message:</p>
-            <div id="whatsapp-modal-list" class="space-y-3">
-                <!-- Populated by JS -->
-            </div>
+            <p data-i18n="modalWaDesc" class="text-stone-600 text-xs mb-4">Select the department you want to message:</p>
+            <div id="whatsapp-modal-list" class="space-y-3"></div>
         </div>
     </div>
 
@@ -724,12 +721,14 @@
                 {
                     department: "hardware",
                     name: "Rajbali Patel (Hardware & Boring)",
+                    nameHi: "राजबली पटेल (हार्डवेयर एवं बोरिंग)",
                     phone: "919415816305",
                     display: "+91 9415816305"
                 },
                 {
                     department: "electronics",
                     name: "Chandrabali Patel (Electronics)",
+                    nameHi: "चंद्रबली पटेल (इलेक्ट्रॉनिक्स)",
                     phone: "919793890801",
                     display: "+91 9793890801"
                 }
@@ -738,25 +737,277 @@
                 {
                     name: "Vinay Computer",
                     role: "Local Guide",
+                    roleHi: "लोकल गाइड",
                     rating: 5,
                     comment: "यहाँ पर सभी प्रकार के इलेक्ट्रॉनिक सामान उच्चतम रेट पर मिलते है। और सभी प्रकार के इलेक्ट्रॉनिक डिवाइस रिपेयरिंग भी किये जाते है।"
                 },
                 {
                     name: "Sunil Patel",
                     role: "Local houseowner",
+                    roleHi: "स्थानीय ग्राहक",
                     rating: 5,
                     comment: "Best place in Harahua for bulk wiring and plumbing orders. Proper GST billing is available and stock is always reliable."
                 },
                 {
                     name: "ANJANI KUMAR GUPTA",
                     role: "Repair Customer",
+                    roleHi: "रिपेयरिंग ग्राहक",
                     rating: 5,
                     comment: "Good electric service"
                 }
             ]
         };
 
-        // Helper to normalize phone numbers with India country code (91)
+        // ============================================================
+        // BILINGUAL DICTIONARY (ENGLISH / HINDI)
+        // ============================================================
+        const TRANSLATIONS = {
+            en: {
+                shopName: "Raunak Electronics & Hardware",
+                tagline: "Electricals • Hardware • Boring • Repairs • GST",
+                topLocation: "Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh",
+                topGst: "GST Registered • Retail & B2B Billing",
+                navHome: "Home",
+                navProducts: "Products",
+                navProductsFull: "Products & Services",
+                navBoring: "Boring & Pumps",
+                navBoringFull: "Boring Facility & Pumps",
+                navReviews: "Reviews",
+                navReviewsFull: "Customer Reviews",
+                navContact: "Contact",
+                navContactFull: "Contact & Location",
+                heroBadge: "Harahua (Near SAS Hospital), Varanasi • GST Registered Store",
+                heroSubtitle: "Your local supplier in Harahua (Near SAS Hospital), Varanasi, 221105. For genuine electrical supplies, boring & submersible pump setups, appliance repairs, hand & power tools, plumbing, paints, and building hardware.",
+                btnExplore: "Explore Catalogue",
+                btnWhatsapp: "WhatsApp Inquiry",
+                btnCall: "Call Now",
+                catBadge: "What We Stock",
+                catTitle: "Products & Services Catalogue",
+                catSubtitle: "Tap <strong>Check Availability</strong> on any item to connect directly on WhatsApp with our <span class=\"text-accent-blue font-semibold\">Electronics</span> or <span class=\"text-accent-amber font-semibold\">Hardware</span> desk.",
+                filterAll: "All (8)",
+                filterElec: "Electronics (4)",
+                filterHard: "Hardware (4)",
+                tagElec: "Electronics",
+                tagHard: "Hardware",
+                btnCheck: "Check Availability",
+                btnBookRate: "Book / Ask Rate",
+                p1Title: "Wires, Cables & Switches",
+                p1Desc: "Flame-retardant house wiring, flexible cables, modular switches, sockets, MCBs, and distribution boxes.",
+                p2Title: "Hand & Power Tools",
+                p2Desc: "Drills, angle grinders, hammers, pliers, screwdrivers, wrenches, measuring tapes, and cutting blades.",
+                p3Title: "LED Lighting & Fixtures",
+                p3Desc: "Energy-saving LED bulbs, battens, panel lights, floodlights, decorative lamps, and holders.",
+                p4Title: "Plumbing & Pipes",
+                p4Desc: "UPVC/CPVC pipes, elbows, valves, taps, showerheads, sealants, and sanitary fittings for homes.",
+                p5Title: "Fans & Home Appliances",
+                p5Desc: "Ceiling fans, exhaust fans, pedestal fans, irons, mixers, immersion rods, and geyser essentials.",
+                p6Title: "Paints & Adhesives",
+                p6Desc: "Interior & exterior paints, primers, brushes, rollers, wall putty, Fevicol, waterproofers, and tapes.",
+                p7Title: "Electronics Repair Services",
+                p7Desc: "Reliable in-shop repairs for fans, mixers, irons, stabilizers, LED lights, and everyday appliances.",
+                p8Title: "Fasteners, Locks & Hinges",
+                p8Desc: "Nuts, bolts, screws, door locks, padlocks, hinges, aldrops, handles, and general building fittings.",
+                boringBadge: "Complete Water & Borewell Solutions",
+                boringTitle: "Boring Facility, Submersible Pumps & Starters",
+                boringSubtitle: "Complete domestic, residential, and agricultural boring material availability under one roof in Harahua—from heavy-duty submersible motors and control panel starters to borewell pipes, flat cables, and lowering fittings.",
+                btnAskBoring: "Ask Boring & Pipe Stock",
+                btnAskPump: "Ask Pump & Starter",
+                tagAvailable: "Available",
+                b1Title: "Submersible Pumps",
+                b1Desc: "0.5 HP to 5+ HP single-phase & three-phase oil-filled and water-filled submersible pump sets for domestic & farm borewells.",
+                btnCheckPump: "Check Pump Stock",
+                b2Title: "Starters & Control Panels",
+                b2Desc: "Digital & analog submersible starter panels with volt/amp meters, overload relay protection, auto-switch, and capacitors.",
+                btnCheckStarter: "Check Starter Stock",
+                b3Title: "Boring & Column Pipes",
+                b3Desc: "Heavy-duty PVC casing pipes, slotted filter pipes, UPVC riser/column pipes, couplers, and GI/MS borewell bends.",
+                btnCheckPipe: "Check Pipe Stock",
+                b4Title: "Cables & Boring Fittings",
+                b4Desc: "3-core waterproof flat submersible cables, safety ropes, bore caps, clamps, non-return valves (NRV), and joint kits.",
+                btnCheckEquip: "Check Equipment",
+                revBadge: "Customer Feedback",
+                revTitle: "What Our Customers Say",
+                btnWriteReview: "Write a Review",
+                conBadge: "Visit or Message",
+                conTitle: "Contact & Location",
+                lblAddress: "Shop Address",
+                addressValue: "Harahua (Near SAS Hospital), Varanasi, Uttar Pradesh 221105",
+                lblHours: "Opening Hours",
+                hoursValue: "Mon – Sun: 7:00 AM – 8:30 PM",
+                lblPhones: "Contact Numbers",
+                lblGstReg: "GST Registered",
+                mapTitle: "Find Us on Google Maps",
+                btnDirections: "Directions",
+                formTitle: "Bulk / General Inquiry",
+                formSubtitle: "Need a quotation for house wiring, boring & submersible pump sets, plumbing materials, hardware items, or a repair check? Send us your list below.",
+                lblName: "Your Name",
+                phName: "e.g., Ramesh Verma",
+                lblPhone: "Phone Number",
+                phPhone: "e.g., 98765 43210",
+                lblType: "Inquiry Type",
+                optGeneral: "General Inquiry",
+                optElec: "Electronics / Electrical Supplies",
+                optHard: "Hardware / Tools / Plumbing",
+                optBoring: "Boring Facility / Submersible Pump & Starter",
+                optBulk: "Bulk / Contractor Order (GST Bill)",
+                optRepair: "Repair Service",
+                lblMessage: "Message / Item List",
+                phMessage: "Write the items, pump HP, starter type, pipe sizes, quantities, or repair issue...",
+                formSuccessTitle: "Inquiry Sent Successfully!",
+                formSuccessDesc: "Thank you for contacting us. We will get back to you shortly, or you can tap \"Send via WhatsApp\" for an instant reply.",
+                btnSubmit: "Submit Inquiry",
+                btnSendWa: "Send via WhatsApp",
+                mobCall: "Call",
+                mobWa: "WhatsApp",
+                mobDir: "Directions",
+                modalCallTitle: "Choose a Number to Call",
+                modalWaTitle: "Chat on WhatsApp",
+                modalWaDesc: "Select the department you want to message:"
+            },
+            hi: {
+                shopName: "रौनक इलेक्ट्रॉनिक्स एंड हार्डवेयर",
+                tagline: "इलेक्ट्रिकल • हार्डवेयर • बोरिंग • रिपेयरिंग • GST",
+                topLocation: "हरहुआ (एसएएस हॉस्पिटल के पास), वाराणसी, उत्तर प्रदेश",
+                topGst: "GST पंजीकृत • खुदरा एवं थोक बिलिंग",
+                navHome: "होम",
+                navProducts: "सामान",
+                navProductsFull: "सामान और सेवाएँ",
+                navBoring: "बोरिंग व पंप",
+                navBoringFull: "बोरिंग सुविधा और पंप",
+                navReviews: "रिव्यू",
+                navReviewsFull: "ग्राहकों की राय",
+                navContact: "संपर्क",
+                navContactFull: "संपर्क और पता",
+                heroBadge: "हरहुआ (एसएएस हॉस्पिटल के पास), वाराणसी • GST पंजीकृत दुकान",
+                heroSubtitle: "हरहुआ (एसएएस हॉस्पिटल के पास), वाराणसी 221105 में आपकी भरोसेमंद दुकान। असली इलेक्ट्रिकल सामान, बोरिंग व सबमर्सिबल पंप सेट, रिपेयरिंग, टूल्स, प्लंबिंग, पेंट और हार्डवेयर का पूरा सामान।",
+                btnExplore: "सामान देखें",
+                btnWhatsapp: "व्हाट्सएप पर पूछें",
+                btnCall: "कॉल करें",
+                catBadge: "हमारे यहाँ उपलब्ध",
+                catTitle: "सामान और सेवाएँ",
+                catSubtitle: "किसी भी सामान पर <strong>उपलब्धता जानें</strong> दबाएँ और सीधे व्हाट्सएप पर हमारे <span class=\"text-accent-blue font-semibold\">इलेक्ट्रॉनिक्स</span> या <span class=\"text-accent-amber font-semibold\">हार्डवेयर</span> काउंटर से जुड़ें।",
+                filterAll: "सभी (8)",
+                filterElec: "इलेक्ट्रॉनिक्स (4)",
+                filterHard: "हार्डवेयर (4)",
+                tagElec: "इलेक्ट्रॉनिक्स",
+                tagHard: "हार्डवेयर",
+                btnCheck: "उपलब्धता जानें",
+                btnBookRate: "बुक करें / रेट पूछें",
+                p1Title: "तार, केबल और स्विच",
+                p1Desc: "फ्लेम-रिटार्डेंट हाउस वायरिंग, फ्लेक्सिबल केबल, मॉड्यूलर स्विच, सॉकेट, MCB और डिस्ट्रीब्यूशन बॉक्स।",
+                p2Title: "हैंड और पावर टूल्स",
+                p2Desc: "ड्रिल मशीन, एंगल ग्राइंडर, हथौड़ा, प्लास, पेचकस, पाना, इंची टेप और कटिंग ब्लेड।",
+                p3Title: "LED लाइट्स और फिटिंग्स",
+                p3Desc: "बिजली बचाने वाले LED बल्ब, ट्यूबलाइट (बैटन), पैनल लाइट, फ्लड लाइट, सजावटी लैंप और होल्डर।",
+                p4Title: "प्लंबिंग और पाइप",
+                p4Desc: "घरों के लिए UPVC/CPVC पाइप, एल्बो, वाल्व, नल, शॉवर, सीलेंट और सैनिटरी फिटिंग्स।",
+                p5Title: "पंखे और घरेलू उपकरण",
+                p5Desc: "सीलिंग फैन, एग्जॉस्ट फैन, स्टैंड फैन, प्रेस, मिक्सर, पानी गर्म करने की रॉड और गीज़र सामान।",
+                p6Title: "पेंट और चिपकाने का सामान",
+                p6Desc: "इंटीरियर व एक्सटीरियर पेंट, प्राइमर, ब्रश, रोलर, वॉल पुट्टी, फेविकोल, वाटरप्रूफर और टेप।",
+                p7Title: "इलेक्ट्रॉनिक्स रिपेयरिंग सेवा",
+                p7Desc: "दुकान पर पंखे, मिक्सर, प्रेस, स्टेबलाइज़र, LED लाइट और रोज़मर्रा के उपकरणों की भरोसेमंद रिपेयरिंग।",
+                p8Title: "नट-बोल्ट, ताले और कब्जे",
+                p8Desc: "नट, बोल्ट, स्क्रू, दरवाज़े के ताले, पैडलॉक, कब्जे, चिटकनी, हैंडल और अन्य बिल्डिंग हार्डवेयर।",
+                boringBadge: "संपूर्ण पानी और बोरवेल समाधान",
+                boringTitle: "बोरिंग सुविधा, सबमर्सिबल पंप और स्टार्टर",
+                boringSubtitle: "हरहुआ में एक ही छत के नीचे घरेलू, आवासीय और खेती के बोरिंग का पूरा सामान—हैवी-ड्यूटी सबमर्सिबल मोटर व स्टार्टर पैनल से लेकर बोरवेल पाइप, फ्लैट केबल और फिटिंग्स तक।",
+                btnAskBoring: "बोरिंग व पाइप स्टॉक पूछें",
+                btnAskPump: "पंप व स्टार्टर पूछें",
+                tagAvailable: "उपलब्ध",
+                b1Title: "सबमर्सिबल पंप",
+                b1Desc: "घरेलू व खेती के बोरवेल के लिए 0.5 HP से 5+ HP सिंगल-फेज़ और थ्री-फेज़ ऑयल/वाटर फिल्ड सबमर्सिबल पंप सेट।",
+                btnCheckPump: "पंप स्टॉक जानें",
+                b2Title: "स्टार्टर और कंट्रोल पैनल",
+                b2Desc: "वोल्ट/एम्प मीटर, ओवरलोड रिले सुरक्षा, ऑटो-स्विच और कैपेसिटर के साथ डिजिटल व एनालॉग स्टार्टर पैनल।",
+                btnCheckStarter: "स्टार्टर स्टॉक जानें",
+                b3Title: "बोरिंग और कॉलम पाइप",
+                b3Desc: "हैवी-ड्यूटी PVC केसिंग पाइप, जालीदार फिल्टर पाइप, UPVC कॉलम पाइप, कपलर और GI/MS बोरवेल बेंड।",
+                btnCheckPipe: "पाइप स्टॉक जानें",
+                b4Title: "केबल और बोरिंग फिटिंग्स",
+                b4Desc: "3-कोर वाटरप्रूफ फ्लैट सबमर्सिबल केबल, सुरक्षा रस्सी, बोर कैप, क्लैम्प, NRV और जॉइंट किट।",
+                btnCheckEquip: "सामान की जानकारी लें",
+                revBadge: "ग्राहकों के विचार",
+                revTitle: "हमारे ग्राहक क्या कहते हैं",
+                btnWriteReview: "रिव्यू लिखें",
+                conBadge: "पधारें या संदेश भेजें",
+                conTitle: "संपर्क और पता",
+                lblAddress: "दुकान का पता",
+                addressValue: "हरहुआ (एसएएस हॉस्पिटल के पास), वाराणसी, उत्तर प्रदेश 221105",
+                lblHours: "खुलने का समय",
+                hoursValue: "सोम – रवि: सुबह 7:00 – रात 8:30 बजे",
+                lblPhones: "संपर्क नंबर",
+                lblGstReg: "GST पंजीकृत",
+                mapTitle: "गूगल मैप्स पर हमें खोजें",
+                btnDirections: "रास्ता देखें",
+                formTitle: "थोक / सामान्य पूछताछ",
+                formSubtitle: "हाउस वायरिंग, बोरिंग व सबमर्सिबल पंप सेट, प्लंबिंग सामान, हार्डवेयर या रिपेयरिंग के लिए रेट जानना है? नीचे अपनी लिस्ट भेजें।",
+                lblName: "आपका नाम",
+                phName: "उदा., रमेश वर्मा",
+                lblPhone: "फ़ोन नंबर",
+                phPhone: "उदा., 98765 43210",
+                lblType: "पूछताछ का प्रकार",
+                optGeneral: "सामान्य पूछताछ",
+                optElec: "इलेक्ट्रॉनिक्स / इलेक्ट्रिकल सामान",
+                optHard: "हार्डवेयर / टूल्स / प्लंबिंग",
+                optBoring: "बोरिंग सुविधा / सबमर्सिबल पंप व स्टार्टर",
+                optBulk: "थोक / ठेकेदार ऑर्डर (GST बिल)",
+                optRepair: "रिपेयरिंग सेवा",
+                lblMessage: "संदेश / सामान की लिस्ट",
+                phMessage: "सामान के नाम, पंप HP, स्टार्टर प्रकार, पाइप साइज, मात्रा या रिपेयरिंग की समस्या लिखें...",
+                formSuccessTitle: "आपकी जानकारी सफलतापूर्वक भेज दी गई!",
+                formSuccessDesc: "संपर्क करने के लिए धन्यवाद। हम जल्द ही आपसे संपर्क करेंगे, या तुरंत जवाब के लिए 'व्हाट्सएप पर भेजें' दबाएँ।",
+                btnSubmit: "जानकारी भेजें",
+                btnSendWa: "व्हाट्सएप पर भेजें",
+                mobCall: "कॉल",
+                mobWa: "व्हाट्सएप",
+                mobDir: "रास्ता",
+                modalCallTitle: "कॉल करने के लिए नंबर चुनें",
+                modalWaTitle: "व्हाट्सएप पर चैट करें",
+                modalWaDesc: "जिस विभाग को मैसेज करना है उसे चुनें:"
+            }
+        };
+
+        let currentLang = localStorage.getItem('raunak_lang') || 'en';
+
+        function applyLanguage(lang) {
+            currentLang = lang === 'hi' ? 'hi' : 'en';
+            localStorage.setItem('raunak_lang', currentLang);
+            document.documentElement.lang = currentLang;
+
+            const dict = TRANSLATIONS[currentLang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.placeholder = dict[key];
+            });
+
+            // Update toggle button styles
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang') === currentLang;
+                btn.className = isActive
+                    ? 'lang-btn px-3 py-1 rounded-full text-xs font-bold transition-colors bg-brand-900 text-white'
+                    : 'lang-btn px-3 py-1 rounded-full text-xs font-bold transition-colors text-brand-900 hover:bg-brand-100';
+            });
+
+            renderReviews();
+            renderContacts();
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
         function formatWaPhone(rawPhone) {
             const digits = String(rawPhone || '').replace(/\D/g, '');
             if (digits.length === 10) return `91${digits}`;
@@ -769,7 +1020,6 @@
             return match || list[0] || { name: SHOP_CONFIG.name, phone: '919415816305' };
         }
 
-        // Apply Hero Background Image safely
         function applyHeroBackground(imageUrl) {
             const heroSection = document.getElementById('home');
             if (!heroSection || !imageUrl) return;
@@ -781,42 +1031,27 @@
         }
         applyHeroBackground(SHOP_CONFIG.heroBackgroundImage);
 
-        // Populate text placeholders from SHOP_CONFIG
-        document.querySelectorAll('.js-shop-name').forEach(el => el.textContent = SHOP_CONFIG.name);
-        document.querySelectorAll('.js-short-location').forEach(el => el.textContent = SHOP_CONFIG.shortLocation);
-        document.querySelectorAll('.js-shop-address').forEach(el => el.textContent = SHOP_CONFIG.address);
-        document.querySelectorAll('.js-shop-hours').forEach(el => el.textContent = SHOP_CONFIG.hours);
         document.querySelectorAll('.js-gstin').forEach(el => el.textContent = SHOP_CONFIG.gstin);
         document.querySelectorAll('.js-map-link').forEach(el => el.href = SHOP_CONFIG.mapLink);
 
         const yearEl = document.getElementById('current-year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        // Render Google Map Embed or clean placeholder
         const mapContainer = document.getElementById('map-container');
-        if (mapContainer) {
-            if (SHOP_CONFIG.mapEmbedUrl) {
-                mapContainer.innerHTML = `<iframe src="${SHOP_CONFIG.mapEmbedUrl}" class="w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-                mapContainer.className = 'h-56 bg-stone-200';
-            } else {
-                mapContainer.innerHTML = `
-                    <div class="text-stone-600 max-w-xs">
-                        <i class="fa-solid fa-map-location-dot text-3xl text-accent-amber mb-2"></i>
-                        <p class="font-display font-bold text-brand-900 text-sm mb-1">Google Map Pin Placeholder</p>
-                        <p class="text-xs leading-relaxed">Paste your exact Google Maps embed URL into <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-stone-300">SHOP_CONFIG.mapEmbedUrl</code> to display the live map here.</p>
-                    </div>
-                `;
-            }
+        if (mapContainer && SHOP_CONFIG.mapEmbedUrl) {
+            mapContainer.innerHTML = `<iframe src="${SHOP_CONFIG.mapEmbedUrl}" class="w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+            mapContainer.className = 'h-56 bg-stone-200';
         }
 
-        // Render Customer Reviews
-        const reviewsGrid = document.getElementById('reviews-grid');
-        if (reviewsGrid) {
+        function renderReviews() {
+            const reviewsGrid = document.getElementById('reviews-grid');
+            if (!reviewsGrid) return;
             reviewsGrid.innerHTML = '';
             (SHOP_CONFIG.reviews || []).forEach((rev) => {
                 const stars = Array.from({ length: 5 }, (_, i) =>
                     `<i class="fa-solid fa-star ${i < rev.rating ? 'text-accent-amber' : 'text-stone-300'}"></i>`
                 ).join('');
+                const roleLabel = currentLang === 'hi' && rev.roleHi ? rev.roleHi : rev.role;
                 const card = document.createElement('div');
                 card.className = 'bg-brand-50 border border-stone-300 rounded-3xl p-6 flex flex-col justify-between shadow-sm';
                 card.innerHTML = `
@@ -830,7 +1065,7 @@
                         </div>
                         <div class="min-w-0">
                             <span class="block text-sm font-bold text-brand-900 truncate">${rev.name}</span>
-                            <span class="block font-mono text-[11px] text-stone-500 truncate">${rev.role}</span>
+                            <span class="block font-mono text-[11px] text-stone-500 truncate">${roleLabel}</span>
                         </div>
                     </div>
                 `;
@@ -838,52 +1073,54 @@
             });
         }
 
-        // Render Two Contact Numbers (Contact section & Call Modal)
-        const contactNumbersList = document.getElementById('contact-numbers-list');
-        const callModalList = document.getElementById('call-modal-list');
-        if (contactNumbersList) contactNumbersList.innerHTML = '';
-        if (callModalList) callModalList.innerHTML = '';
+        function renderContacts() {
+            const contactNumbersList = document.getElementById('contact-numbers-list');
+            const callModalList = document.getElementById('call-modal-list');
+            if (contactNumbersList) contactNumbersList.innerHTML = '';
+            if (callModalList) callModalList.innerHTML = '';
 
-        (SHOP_CONFIG.contacts || []).forEach((contact) => {
-            const waNumber = formatWaPhone(contact.phone);
-            if (contactNumbersList) {
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 bg-brand-50 border border-stone-300 rounded-full px-4 py-2';
-                row.innerHTML = `
-                    <div class="min-w-0">
-                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500 truncate">${contact.name}</span>
-                        <a href="tel:+${waNumber}" class="text-sm font-bold text-brand-900 hover:text-accent-amber transition-colors">${contact.display}</a>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <a href="tel:+${waNumber}" aria-label="Call ${contact.name}" class="w-8 h-8 rounded-full bg-brand-900 hover:bg-accent-amber text-white flex items-center justify-center text-xs transition-colors">
+            (SHOP_CONFIG.contacts || []).forEach((contact) => {
+                const waNumber = formatWaPhone(contact.phone);
+                const displayName = currentLang === 'hi' && contact.nameHi ? contact.nameHi : contact.name;
+
+                if (contactNumbersList) {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 bg-brand-50 border border-stone-300 rounded-full px-4 py-2';
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500 truncate">${displayName}</span>
+                            <a href="tel:+${waNumber}" class="text-sm font-bold text-brand-900 hover:text-accent-amber transition-colors">${contact.display}</a>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="tel:+${waNumber}" aria-label="Call ${displayName}" class="w-8 h-8 rounded-full bg-brand-900 hover:bg-accent-amber text-white flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                            <a href="https://wa.me/${waNumber}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${displayName}" class="w-8 h-8 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white flex items-center justify-center text-sm transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    `;
+                    contactNumbersList.appendChild(row);
+                }
+
+                if (callModalList) {
+                    const modalBtn = document.createElement('a');
+                    modalBtn.href = `tel:+${waNumber}`;
+                    modalBtn.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-full border border-stone-300 hover:border-brand-900 hover:bg-brand-50 transition-colors';
+                    modalBtn.innerHTML = `
+                        <div>
+                            <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500">${displayName}</span>
+                            <span class="block text-base font-bold text-brand-900">${contact.display}</span>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center">
                             <i class="fa-solid fa-phone"></i>
-                        </a>
-                        <a href="https://wa.me/${waNumber}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${contact.name}" class="w-8 h-8 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white flex items-center justify-center text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                `;
-                contactNumbersList.appendChild(row);
-            }
+                        </span>
+                    `;
+                    callModalList.appendChild(modalBtn);
+                }
+            });
+        }
 
-            if (callModalList) {
-                const modalBtn = document.createElement('a');
-                modalBtn.href = `tel:+${waNumber}`;
-                modalBtn.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-full border border-stone-300 hover:border-brand-900 hover:bg-brand-50 transition-colors';
-                modalBtn.innerHTML = `
-                    <div>
-                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500">${contact.name}</span>
-                        <span class="block text-base font-bold text-brand-900">${contact.display}</span>
-                    </div>
-                    <span class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center">
-                        <i class="fa-solid fa-phone"></i>
-                    </span>
-                `;
-                callModalList.appendChild(modalBtn);
-            }
-        });
-
-        // Direct WhatsApp routing by department ('hardware' or 'electronics')
         function inquireWhatsAppByDept(dept, subject) {
             const contact = getContactByDept(dept);
             const waNumber = formatWaPhone(contact.phone);
@@ -893,14 +1130,12 @@
             window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
         }
 
-        // Auto-detects data-category ('hardware' vs 'electronics') from the clicked product card
         function inquireProduct(btnEl, subject) {
             const card = btnEl.closest('[data-category]');
             const dept = card ? card.getAttribute('data-category') : 'hardware';
             inquireWhatsAppByDept(dept, subject);
         }
 
-        // General WhatsApp Chooser Modal (for Hero, Floating Button & Mobile Bar)
         const whatsappModal = document.getElementById('whatsapp-modal');
         const whatsappModalList = document.getElementById('whatsapp-modal-list');
 
@@ -909,6 +1144,7 @@
             whatsappModalList.innerHTML = '';
             (SHOP_CONFIG.contacts || []).forEach((contact) => {
                 const waNumber = formatWaPhone(contact.phone);
+                const displayName = currentLang === 'hi' && contact.nameHi ? contact.nameHi : contact.name;
                 const message = encodeURIComponent(
                     `Hello ${SHOP_CONFIG.name} (${contact.name}), I would like to inquire about: ${subject}`
                 );
@@ -920,7 +1156,7 @@
                 link.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-full border border-stone-300 hover:border-whatsapp-500 hover:bg-emerald-50 transition-colors';
                 link.innerHTML = `
                     <div>
-                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500">${contact.name}</span>
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-stone-500">${displayName}</span>
                         <span class="block text-base font-bold text-brand-900">${contact.display}</span>
                     </div>
                     <span class="w-10 h-10 rounded-full bg-whatsapp-500 text-white flex items-center justify-center">
@@ -942,7 +1178,6 @@
             });
         }
 
-        // Call Modal Helpers
         const callModal = document.getElementById('call-modal');
         function openCallModal() {
             if (callModal) callModal.classList.remove('hidden');
@@ -956,7 +1191,6 @@
             });
         }
 
-        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
@@ -979,18 +1213,15 @@
             });
         }
 
-        // Product Catalogue Filter Tabs
         const filterButtons = document.querySelectorAll('.filter-btn');
         const productCards = document.querySelectorAll('.product-card');
         filterButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 const filter = btn.getAttribute('data-filter');
                 filterButtons.forEach(b => {
-                    if (b === btn) {
-                        b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm';
-                    } else {
-                        b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100';
-                    }
+                    b.className = b === btn
+                        ? 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-brand-900 text-white shadow-sm'
+                        : 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-brand-900 hover:bg-brand-100';
                 });
                 productCards.forEach(card => {
                     const cat = card.getAttribute('data-category');
@@ -1003,7 +1234,6 @@
             });
         });
 
-        // Inquiry Form Handling (routes Electronics to Electronics owner, Hardware & Boring to Hardware owner)
         const inquiryForm = document.getElementById('inquiry-form');
         const formConfirmation = document.getElementById('form-confirmation');
         const sendFormWhatsappBtn = document.getElementById('send-form-whatsapp');
@@ -1033,6 +1263,9 @@
                 }
             });
         }
+
+        // Initialize with saved or default language
+        applyLanguage(currentLang);
     </script>
 </body>
 </html>
