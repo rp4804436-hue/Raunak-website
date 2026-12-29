@@ -376,30 +376,30 @@
                             <i class="fa-brands fa-whatsapp text-base"></i>
                             <span>Ask Boring &amp; Pipe Stock</span>
                         </button>
-                        <button type="button" onclick="inquireWhatsAppByDept('electronics', 'Submersible Pump, Starter & Flat Cable')" class="inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blueHover text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors border border-blue-400/30 shadow-md">
+                        <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Pump, Starter & Flat Cable')" class="inline-flex items-center justify-center gap-2 bg-accent-amber hover:bg-accent-amberHover text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors shadow-md">
                             <i class="fa-brands fa-whatsapp text-base"></i>
                             <span>Ask Pump &amp; Starter</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 4 Sub-Cards for Boring Equipment -->
+                <!-- 4 Sub-Cards for Boring Equipment (All routed to Hardware Owner) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     <!-- Item 1: Submersible Pumps -->
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
-                                <span class="w-9 h-9 rounded-full bg-blue-500/15 text-blue-300 flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-faucet"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-blue-500/15 text-blue-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
                             <h3 class="font-display font-bold text-white text-base mb-1.5">Submersible Pumps</h3>
                             <p class="text-stone-400 text-xs leading-relaxed mb-4">
                                 0.5 HP to 5+ HP single-phase &amp; three-phase oil-filled and water-filled submersible pump sets for domestic &amp; farm borewells.
                             </p>
                         </div>
-                        <button type="button" onclick="inquireWhatsAppByDept('electronics', 'Submersible Pump Availability')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
+                        <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Pump Availability')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                             <span>Check Pump Stock</span>
                         </button>
@@ -409,17 +409,17 @@
                     <div class="bg-brand-900 border border-brand-800 rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
-                                <span class="w-9 h-9 rounded-full bg-blue-500/15 text-blue-300 flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center">
                                     <i class="fa-solid fa-sliders"></i>
                                 </span>
-                                <span class="font-mono text-[10px] uppercase tracking-wider bg-blue-500/15 text-blue-300 px-2.5 py-0.5 rounded-full">Available</span>
+                                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-2.5 py-0.5 rounded-full">Available</span>
                             </div>
                             <h3 class="font-display font-bold text-white text-base mb-1.5">Starters &amp; Control Panels</h3>
                             <p class="text-stone-400 text-xs leading-relaxed mb-4">
                                 Digital &amp; analog submersible starter panels with volt/amp meters, overload relay protection, auto-switch, and capacitors.
                             </p>
                         </div>
-                        <button type="button" onclick="inquireWhatsAppByDept('electronics', 'Submersible Starter & Control Panel')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
+                        <button type="button" onclick="inquireWhatsAppByDept('hardware', 'Submersible Starter & Control Panel')" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-whatsapp-500 text-stone-100 font-semibold text-xs py-2.5 px-3 rounded-full transition-colors">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                             <span>Check Starter Stock</span>
                         </button>
@@ -723,7 +723,7 @@
             contacts: [
                 {
                     department: "hardware",
-                    name: "Rajbali Patel (Hardware)",
+                    name: "Rajbali Patel (Hardware & Boring)",
                     phone: "919415816305",
                     display: "+91 9415816305"
                 },
@@ -1003,7 +1003,7 @@
             });
         });
 
-        // Inquiry Form Handling (routes Electronics inquiries to Electronics owner, others to Hardware or chooser)
+        // Inquiry Form Handling (routes Electronics to Electronics owner, Hardware & Boring to Hardware owner)
         const inquiryForm = document.getElementById('inquiry-form');
         const formConfirmation = document.getElementById('form-confirmation');
         const sendFormWhatsappBtn = document.getElementById('send-form-whatsapp');
@@ -1026,7 +1026,7 @@
 
                 if (type.toLowerCase().includes('electronics')) {
                     inquireWhatsAppByDept('electronics', details);
-                } else if (type.toLowerCase().includes('hardware')) {
+                } else if (type.toLowerCase().includes('hardware') || type.toLowerCase().includes('boring')) {
                     inquireWhatsAppByDept('hardware', details);
                 } else {
                     openWhatsAppModal(details);
